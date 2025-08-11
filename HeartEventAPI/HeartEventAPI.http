@@ -1,0 +1,6 @@
+@HeartEventAPI_HostAddress = http://localhost:5017
+
+GET {{HeartEventAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
