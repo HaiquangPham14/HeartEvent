@@ -78,5 +78,18 @@ namespace HeartEventAPI.Controllers
             _uow.Save();
             return NoContent();
         }
+
+        [HttpGet("public")]
+        [AllowAnonymous] 
+        public ActionResult<IEnumerable<NotificationDto>> PublicList()
+        {
+            var now = DateTime.UtcNow;
+            var q = _uow.NotificationRepository.GetV2(
+                n => (n.SentAt != null) || (n.ScheduledTime != null && n.ScheduledTime <= now),
+                includeProperties: "Sender"
+            );
+            var data = q.ProjectToType<NotificationDto>().OrderByDescending(x => x.SentAt ?? x.ScheduledTime).ToList();
+            return Ok(data);
+        }
     }
 }

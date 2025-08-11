@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HeartEventAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+94dbf7925a75d042df8c43cc94005662be508366")]
 [assembly: System.Reflection.AssemblyProductAttribute("HeartEventAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HeartEventAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -168,5 +168,20 @@ namespace HeartEventAPI.Controllers
             var data = q.OrderByDescending(x => x.Total).Take(top).ToList();
             return Ok(data);
         }
+
+        [HttpGet("search")]
+        [Authorize] 
+        public ActionResult<IEnumerable<UserDto>> Search([FromQuery] string? query = null, int pageIndex = 1, int pageSize = 20)
+        {
+            var q = _uow.UserRepository.GetV2(pageIndex: pageIndex, pageSize: pageSize);
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                var lower = query.ToLower();
+                q = q.Where(u => (u.Username != null && u.Username.ToLower().Contains(lower))
+                              || (u.FullName != null && u.FullName.ToLower().Contains(lower)));
+            }
+            var data = q.ProjectToType<UserDto>().ToList();
+            return Ok(data);
+        }
     }
 }
